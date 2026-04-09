@@ -96,7 +96,7 @@ export default function Hero() {
                     </motion.span>
 
                     <motion.h1
-                        className="text-5xl md:text-6xl lg:text-7xl font-black bg-gradient-to-r from-gray-900 via-blue-800 to-indigo-700 dark:from-white dark:via-blue-300 dark:to-indigo-300 bg-clip-text text-transparent leading-tight"
+                        className="text-4xl md:text-6xl lg:text-7xl font-black bg-gradient-to-r from-gray-900 via-blue-800 to-indigo-700 dark:from-white dark:via-blue-300 dark:to-indigo-300 bg-clip-text text-transparent leading-tight"
                         variants={itemVariants}
                     >
                         Ryan<br />Pramasyana
@@ -162,21 +162,29 @@ export default function Hero() {
                         </Button>
                     </motion.div>
 
-                    <motion.div className="flex gap-3 pt-1" variants={itemVariants}>
-                        <Button
-                            variant="outline"
-                            icon={Code2}
-                            onClick={() => window.open('https://github.com/pramasyana', '_blank')}
+                    <motion.div className="flex flex-wrap gap-3 pt-1" variants={itemVariants}>
+                        <motion.a
+                            href="https://github.com/pramasyana"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 transition-all duration-300 shadow-xl"
+                            whileHover={{ y: -4, scale: 1.08 }}
+                            whileTap={{ scale: 0.96 }}
+                            title="GitHub"
                         >
-                            GitHub
-                        </Button>
-                        <Button
-                            variant="outline"
-                            icon={Link2}
-                            onClick={() => window.open('https://www.linkedin.com/in/ryan-pramasyana-843b7116b/', '_blank')}
+                            <Code2 className="w-7 h-7 text-white group-hover:text-blue-400 transition-colors" />
+                        </motion.a>
+                        <motion.a
+                            href="https://www.linkedin.com/in/ryan-pramasyana-843b7116b/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 transition-all duration-300 shadow-xl"
+                            whileHover={{ y: -4, scale: 1.08 }}
+                            whileTap={{ scale: 0.96 }}
+                            title="LinkedIn"
                         >
-                            LinkedIn
-                        </Button>
+                            <Link2 className="w-7 h-7 text-white group-hover:text-blue-400 transition-colors" />
+                        </motion.a>
                     </motion.div>
                 </motion.div>
             </div>

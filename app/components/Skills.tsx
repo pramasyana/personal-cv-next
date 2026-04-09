@@ -5,67 +5,37 @@ import { Code, Database, Cloud, Cpu, Layers } from 'lucide-react';
 
 const skills = [
     {
-        category: 'Languages',
+        category: 'Core Backend',
         icon: Code,
-        items: [
-            { name: 'Golang', level: 95, color: 'from-cyan-400 to-teal-500' },
-            { name: 'PHP', level: 90, color: 'from-indigo-500 to-purple-600' },
-            { name: 'Node.js', level: 85, color: 'from-green-500 to-emerald-600' },
-            { name: 'Python', level: 75, color: 'from-yellow-400 to-amber-500' },
-            { name: 'TypeScript', level: 80, color: 'from-blue-500 to-blue-600' },
-        ],
+        items: ['Golang', 'Node.js', 'PHP', 'Python', 'TypeScript'],
     },
     {
-        category: 'Backend & Messaging',
+        category: 'Architecture & Messaging',
         icon: Layers,
-        items: [
-            { name: 'Microservices', level: 95, color: 'from-blue-500 to-indigo-600' },
-            { name: 'Kafka', level: 85, color: 'from-orange-500 to-red-500' },
-            { name: 'RabbitMQ', level: 80, color: 'from-orange-400 to-orange-600' },
-            { name: 'gRPC', level: 80, color: 'from-slate-500 to-gray-600' },
-            { name: 'REST API', level: 95, color: 'from-green-400 to-emerald-500' },
-            { name: 'Krakend API GW', level: 75, color: 'from-purple-500 to-indigo-600' },
-        ],
+        items: ['Microservices', 'Kafka', 'RabbitMQ', 'gRPC', 'REST API', 'Event-Driven', 'System Design'],
     },
     {
-        category: 'Database & Storage',
+        category: 'Storage & AI Databases',
         icon: Database,
-        items: [
-            { name: 'PostgreSQL', level: 90, color: 'from-blue-600 to-blue-700' },
-            { name: 'MongoDB', level: 85, color: 'from-green-500 to-green-700' },
-            { name: 'Redis', level: 85, color: 'from-red-500 to-red-600' },
-            { name: 'Pinecone', level: 75, color: 'from-violet-500 to-purple-600' },
-            { name: 'Qdrant', level: 70, color: 'from-pink-500 to-rose-500' },
-        ],
+        items: ['PostgreSQL', 'MongoDB', 'Redis', 'Pinecone', 'Qdrant', 'MySQL'],
     },
     {
-        category: 'Cloud & DevOps',
+        category: 'Cloud & Infrastructure',
         icon: Cloud,
-        items: [
-            { name: 'Docker', level: 90, color: 'from-blue-400 to-cyan-500' },
-            { name: 'GCP', level: 80, color: 'from-blue-500 to-green-500' },
-            { name: 'Kubernetes', level: 75, color: 'from-blue-600 to-indigo-500' },
-            { name: 'Git / CI-CD', level: 90, color: 'from-gray-600 to-gray-700' },
-        ],
+        items: ['Docker', 'GCP', 'Kubernetes', 'Git / CI-CD', 'Linux', 'VPN / Network'],
     },
     {
-        category: 'AI & Others',
+        category: 'Web & AI Solutions',
         icon: Cpu,
-        items: [
-            { name: 'GPT / OpenAI', level: 80, color: 'from-emerald-500 to-teal-600' },
-            { name: 'Angular', level: 75, color: 'from-red-500 to-rose-600' },
-            { name: 'Vue.js', level: 70, color: 'from-green-400 to-emerald-500' },
-            { name: 'Laravel / Lumen', level: 85, color: 'from-red-600 to-rose-500' },
-            { name: 'Codeigniter 3', level: 90, color: 'from-orange-500 to-amber-600' },
-        ],
+        items: ['GPT / OpenAI', 'AI Agents', 'LLM Integration', 'Angular', 'Vue.js', 'Laravel', 'Codeigniter 3'],
     },
 ];
 
 export default function Skills() {
     return (
-        <div id="skills" className="py-20 px-8 max-w-7xl mx-auto">
+        <div id="skills" className="py-12 md:py-20 px-6 md:px-8 max-w-7xl mx-auto">
             <motion.div
-                className="text-center mb-20"
+                className="text-center mb-12 md:mb-20"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8 }}
@@ -74,53 +44,45 @@ export default function Skills() {
                     Tech Stack
                 </h3>
                 <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-                    Languages, frameworks, and tools I use to build production-grade systems
+                    A comprehensive set of tools and technologies I use to build scalable, high-performance systems.
                 </p>
             </motion.div>
 
             {/* Skills grid */}
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
                 {skills.map((category, catIndex) => {
                     const Icon = category.icon;
                     return (
                         <motion.div
                             key={category.category}
-                            className="space-y-5 p-6 rounded-2xl bg-white/60 dark:bg-black/40 border border-gray-100 dark:border-white/10 backdrop-blur-sm shadow-lg"
+                            className="p-6 md:p-8 rounded-3xl bg-white/60 dark:bg-black/40 border border-gray-100 dark:border-white/10 backdrop-blur-md shadow-xl hover:shadow-2xl transition-all duration-500 group"
                             initial={{ opacity: 0, y: 40 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, delay: catIndex * 0.08 }}
+                            transition={{ duration: 0.5, delay: catIndex * 0.1 }}
                         >
-                            <div className="flex items-center gap-3 mb-2">
-                                <div className="w-9 h-9 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 flex items-center justify-center flex-shrink-0">
-                                    <Icon className="w-5 h-5 text-white" />
+                            <div className="flex items-center gap-4 mb-6">
+                                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                                    <Icon className="w-6 h-6 text-white" />
                                 </div>
-                                <h4 className="text-lg font-bold text-foreground">
+                                <h4 className="text-xl font-extrabold text-foreground leading-tight">
                                     {category.category}
                                 </h4>
                             </div>
 
-                            {category.items.map((skill, skillIndex) => (
-                                <motion.div
-                                    key={skill.name}
-                                    className="group"
-                                    initial={{ opacity: 0, y: 10 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    transition={{ duration: 0.4, delay: skillIndex * 0.06 }}
-                                >
-                                    <div className="flex justify-between items-center mb-1.5">
-                                        <span className="font-medium text-sm text-foreground">{skill.name}</span>
-                                        <span className="text-xs text-muted-foreground font-mono">{skill.level}%</span>
-                                    </div>
-                                    <div className="w-full bg-gray-100 rounded-full h-2 dark:bg-gray-800">
-                                        <motion.div
-                                            className={`h-full rounded-full bg-gradient-to-r ${skill.color} shadow-sm`}
-                                            animate={{ width: `${skill.level}%` }}
-                                            initial={{ width: 0 }}
-                                            transition={{ duration: 1.2, delay: 0.3 + skillIndex * 0.05 }}
-                                        />
-                                    </div>
-                                </motion.div>
-                            ))}
+                            <div className="flex flex-wrap gap-2">
+                                {category.items.map((skill, skillIndex) => (
+                                    <motion.span
+                                        key={skill}
+                                        className="px-4 py-2 bg-white/80 dark:bg-gray-800/80 text-sm font-semibold text-gray-700 dark:text-gray-300 rounded-xl border border-gray-200/50 dark:border-white/5 shadow-sm hover:border-blue-400 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300 cursor-default"
+                                        initial={{ opacity: 0, scale: 0.9 }}
+                                        whileInView={{ opacity: 1, scale: 1 }}
+                                        transition={{ duration: 0.3, delay: 0.2 + (skillIndex * 0.05) }}
+                                        whileHover={{ y: -3, scale: 1.05 }}
+                                    >
+                                        {skill}
+                                    </motion.span>
+                                ))}
+                            </div>
                         </motion.div>
                     );
                 })}
@@ -128,3 +90,4 @@ export default function Skills() {
         </div>
     );
 }
+

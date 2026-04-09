@@ -146,9 +146,9 @@ const categoryColors: Record<string, string> = {
 
 export default function Projects() {
     return (
-        <div id="projects" className="py-20 px-8 max-w-7xl mx-auto">
+        <div id="projects" className="py-12 md:py-20 px-6 md:px-8 max-w-7xl mx-auto">
             <motion.div
-                className="text-center mb-20"
+                className="text-center mb-12 md:mb-20"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8 }}

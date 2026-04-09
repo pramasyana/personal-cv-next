@@ -175,18 +175,18 @@ function ExperienceCard({ exp, index }: { exp: Experience; index: number }) {
 
     return (
         <motion.div
-            className="flex items-start gap-8 pl-12 md:pl-20"
+            className="flex items-start gap-4 md:gap-8 pl-8 md:pl-20"
             initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: index * 0.07 }}
         >
             {/* Timeline dot */}
-            <div className={`absolute left-2 md:left-6 mt-6 w-5 h-5 rounded-full border-4 border-white dark:border-black shadow-lg flex-shrink-0 ${exp.current ? 'bg-green-500' : 'bg-blue-500'}`} />
+            <div className={`absolute left-0.5 md:left-6 mt-6 w-3 h-3 md:w-5 md:h-5 rounded-full border-2 md:border-4 border-white dark:border-black shadow-lg flex-shrink-0 ${exp.current ? 'bg-green-500' : 'bg-blue-500'}`} />
 
             {/* Card */}
             <div className="flex-1 p-6 md:p-7 rounded-3xl bg-white/70 dark:bg-black/70 backdrop-blur-xl border border-white/50 shadow-xl transition-all duration-300 group">
                 {/* Header */}
-                <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
+                <div className="flex flex-col md:flex-row items-start justify-between gap-3 mb-4">
                     <div className="flex-1 min-w-0">
                         <div className="flex flex-wrap items-center gap-2 mb-1">
                             {exp.current && (
@@ -202,13 +202,13 @@ function ExperienceCard({ exp, index }: { exp: Experience; index: number }) {
                             {exp.company}
                         </h5>
                     </div>
-                    <div className="flex flex-col items-end gap-1 text-xs text-gray-500 flex-shrink-0">
-                        <span className="flex items-center gap-1">
-                            <Calendar className="w-3 h-3" />
+                    <div className="flex flex-row md:flex-col items-center md:items-end gap-3 md:gap-1 text-xs text-gray-500 flex-shrink-0">
+                        <span className="flex items-center gap-1 bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded-md md:bg-transparent md:p-0">
+                            <Calendar className="w-3 h-3 text-blue-500" />
                             {exp.duration}
                         </span>
-                        <span className="flex items-center gap-1">
-                            <MapPin className="w-3 h-3" />
+                        <span className="flex items-center gap-1 bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded-md md:bg-transparent md:p-0">
+                            <MapPin className="w-3 h-3 text-blue-500" />
                             {exp.location}
                         </span>
                     </div>
@@ -280,8 +280,8 @@ export default function Experience() {
 
             {/* Timeline */}
             <div className="relative">
-                <div className="absolute left-4 md:left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-500 via-indigo-500 to-purple-600" />
-                <div className="space-y-8">
+                <div className="absolute left-1.5 md:left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-500 via-indigo-500 to-purple-600" />
+                <div className="space-y-6 md:space-y-8">
                     {experiences.map((exp, index) => (
                         <ExperienceCard key={exp.company} exp={exp} index={index} />
                     ))}

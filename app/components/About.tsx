@@ -13,7 +13,7 @@ export default function About() {
     ];
 
     return (
-        <div id="about" className="grid md:grid-cols-2 gap-16 items-center py-20 px-8 max-w-6xl mx-auto">
+        <div id="about" className="grid md:grid-cols-2 gap-12 md:gap-16 items-center py-12 md:py-20 px-6 md:px-8 max-w-6xl mx-auto">
             {/* Left: Bio */}
             <motion.div
                 initial={{ opacity: 0, x: -50 }}
@@ -79,7 +79,7 @@ export default function About() {
                             transition={{ type: 'spring' }}
                         >
                             <div className="w-16 h-16 mx-auto mb-4 p-3 rounded-2xl bg-gradient-to-r from-blue-500 to-indigo-600 group-hover:scale-110 transition-transform duration-300">
-                                <Icon className="w-8 h-8 text-white" />
+                                <Icon className="w-10 h-10 text-white" />
                             </div>
                             <div className="text-3xl md:text-4xl font-black text-foreground mb-2">
                                 {stat.value}

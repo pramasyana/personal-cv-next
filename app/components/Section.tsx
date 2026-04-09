@@ -23,7 +23,7 @@ export default function Section({
         <motion.section
             id={id}
             className={cn(
-                'min-h-screen flex flex-col items-center justify-center py-20 px-4 w-full',
+                'min-h-screen flex flex-col items-center justify-center py-12 md:py-20 px-4 w-full',
                 className
             )}
             initial={{ opacity: 0, y: 50 }}

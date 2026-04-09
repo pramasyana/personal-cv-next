@@ -9,7 +9,7 @@ interface ButtonProps {
     children: React.ReactNode;
     className?: string;
     icon?: React.ComponentType<LucideProps>;
-    variant?: 'primary' | 'secondary' | 'outline';
+    variant?: 'primary' | 'secondary' | 'outline' | 'github' | 'linkedin';
     onClick?: () => void;
     disabled?: boolean;
 }
@@ -27,7 +27,9 @@ export default function Button({
     const variants = {
         primary: 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:from-blue-700 hover:to-indigo-700 focus:ring-blue-500 shadow-lg hover:shadow-xl hover:-translate-y-0.5',
         secondary: 'bg-white text-gray-900 border border-gray-200 hover:bg-gray-50 focus:ring-gray-500 shadow-sm hover:shadow-md',
-        outline: 'border-2 border-transparent bg-transparent text-white hover:border-white/80 focus:ring-white/80',
+        outline: 'border-2 border-transparent bg-transparent text-foreground hover:bg-gray-100 dark:hover:bg-gray-800 focus:ring-gray-500',
+        github: 'bg-[#24292e] text-white hover:bg-[#1b1f23] focus:ring-[#24292e] shadow-lg',
+        linkedin: 'bg-[#0077b5] text-white hover:bg-[#006399] focus:ring-[#0077b5] shadow-lg',
     };
 
     return (
