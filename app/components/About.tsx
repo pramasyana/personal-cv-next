@@ -50,7 +50,12 @@ export default function About() {
                     <Button
                         variant="secondary"
                         icon={Download}
-                        onClick={() => window.open('/CV. RYAN PRAMASYANA.pdf', '_blank')}
+                        onClick={() => {
+                            const link = document.createElement('a');
+                            link.href = '/CV. RYAN PRAMASYANA.pdf';
+                            link.download = 'CV_RYAN_PRAMASYANA.pdf';
+                            link.click();
+                        }}
                     >
                         Download CV
                     </Button>

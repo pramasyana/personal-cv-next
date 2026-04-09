@@ -1,150 +1,95 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Mail, MapPin, Phone, Send } from 'lucide-react';
-import { useState } from 'react';
-import Button from './Button';
+import { Mail, MapPin, Phone, ExternalLink } from 'lucide-react';
 import Section from './Section';
 
 export default function Contact() {
-    const [formData, setFormData] = useState({
-        name: '',
-        email: '',
-        message: '',
-    });
-    const [status, setStatus] = useState('');
-
-    const handleSubmit = (e: React.FormEvent) => {
-        e.preventDefault();
-        setStatus('Message sent successfully! 🚀');
-        setFormData({ name: '', email: '', message: '' });
-        setTimeout(() => setStatus(''), 5000);
-    };
+    const contactMethods = [
+        {
+            icon: Mail,
+            title: 'Email',
+            value: 'ryanpramasyana@gmail.com',
+            href: 'mailto:ryanpramasyana@gmail.com',
+            color: 'from-blue-500 to-indigo-600',
+            label: 'Send an email',
+        },
+        {
+            icon: Phone,
+            title: 'Phone / WhatsApp',
+            value: '+62 858 8183 3805',
+            href: 'https://wa.me/6285881833805',
+            color: 'from-green-500 to-emerald-600',
+            label: 'Chat on WhatsApp',
+        },
+        {
+            icon: MapPin,
+            title: 'Location',
+            value: 'Bogor, Indonesia',
+            href: 'https://www.google.com/maps/search/Bogor,+Indonesia',
+            color: 'from-purple-500 to-pink-600',
+            label: 'View on Maps',
+        },
+    ];
 
     return (
         <Section
             id="contact"
             title="Let's work together"
-            subtitle="Have a project in mind or want to discuss opportunities? Feel free to reach out — I'm always open to interesting conversations."
+            subtitle="I'm currently open to new opportunities, freelance projects, or just a friendly chat about technology and system design."
             className="bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-black"
         >
-            <div className="grid md:grid-cols-2 gap-16 items-start">
-                {/* Left: Contact info */}
-                <div className="space-y-5">
-                    <motion.div
-                        className="group p-6 rounded-2xl bg-white/50 dark:bg-black/50 backdrop-blur-xl border border-white/30 hover:shadow-xl transition-all duration-300 flex items-start gap-4 hover:-translate-y-1"
-                        whileHover={{ scale: 1.02 }}
-                    >
-                        <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center flex-shrink-0">
-                            <Mail className="w-6 h-6 text-white" />
-                        </div>
-                        <div>
-                            <h5 className="font-semibold text-foreground mb-1">Email</h5>
-                            <a
-                                href="mailto:ryanpramasyana@gmail.com"
-                                className="text-base font-medium hover:text-blue-600 transition-colors"
+            <div className="max-w-4xl mx-auto">
+                <div className="grid md:grid-cols-3 gap-6">
+                    {contactMethods.map((method, index) => {
+                        const Icon = method.icon;
+                        return (
+                            <motion.a
+                                key={method.title}
+                                href={method.href}
+                                target={method.href.startsWith('http') ? '_blank' : undefined}
+                                rel={method.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                                className="group relative p-8 rounded-3xl bg-white/50 dark:bg-black/50 backdrop-blur-xl border border-white/30 dark:border-white/10 shadow-xl hover:shadow-2xl transition-all duration-500 flex flex-col items-center text-center gap-4 hover:-translate-y-2 overflow-hidden"
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.5, delay: index * 0.1 }}
                             >
-                                ryanpramasyana@gmail.com
-                            </a>
-                        </div>
-                    </motion.div>
+                                {/* Background glow effect */}
+                                <div className={`absolute -inset-24 bg-gradient-to-br ${method.color} opacity-0 group-hover:opacity-5 blur-3xl transition-opacity duration-500`} />
 
-                    <motion.div
-                        className="group p-6 rounded-2xl bg-white/50 dark:bg-black/50 backdrop-blur-xl border border-white/30 hover:shadow-xl transition-all duration-300 flex items-start gap-4 hover:-translate-y-1"
-                        whileHover={{ scale: 1.02 }}
-                    >
-                        <div className="w-12 h-12 bg-gradient-to-r from-green-500 to-emerald-600 rounded-xl flex items-center justify-center flex-shrink-0">
-                            <Phone className="w-6 h-6 text-white" />
-                        </div>
-                        <div>
-                            <h5 className="font-semibold text-foreground mb-1">Phone / WhatsApp</h5>
-                            <a
-                                href="tel:+6285881833805"
-                                className="text-base font-medium hover:text-green-600 transition-colors"
-                            >
-                                +62 858 8183 3805
-                            </a>
-                        </div>
-                    </motion.div>
+                                <div className={`w-16 h-16 bg-gradient-to-br ${method.color} rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-500`}>
+                                    <Icon className="w-8 h-8 text-white" />
+                                </div>
+                                
+                                <div className="space-y-2 relative z-10">
+                                    <h5 className="font-bold text-lg text-foreground group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                                        {method.title}
+                                    </h5>
+                                    <p className="text-sm font-medium text-muted-foreground break-all">
+                                        {method.value}
+                                    </p>
+                                </div>
 
-                    <motion.div
-                        className="group p-6 rounded-2xl bg-white/50 dark:bg-black/50 backdrop-blur-xl border border-white/30 hover:shadow-xl transition-all duration-300 flex items-start gap-4 hover:-translate-y-1"
-                        whileHover={{ scale: 1.02 }}
-                    >
-                        <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-pink-600 rounded-xl flex items-center justify-center flex-shrink-0">
-                            <MapPin className="w-6 h-6 text-white" />
-                        </div>
-                        <div>
-                            <h5 className="font-semibold text-foreground mb-1">Location</h5>
-                            <p className="text-base font-medium">Bogor, Indonesia</p>
-                        </div>
-                    </motion.div>
+                                <div className="mt-4 flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
+                                    {method.label}
+                                    <ExternalLink className="w-3 h-3" />
+                                </div>
+                            </motion.a>
+                        );
+                    })}
                 </div>
 
-                {/* Right: Contact form */}
-                <form
-                    onSubmit={handleSubmit}
-                    className="space-y-6 p-8 rounded-3xl bg-white/50 dark:bg-black/50 backdrop-blur-xl border border-white/30 shadow-2xl"
+                {/* Additional Call to Action */}
+                <motion.div 
+                    className="mt-16 text-center"
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
+                    transition={{ delay: 0.5 }}
                 >
-                    <div>
-                        <label htmlFor="contact-name" className="block text-sm font-medium text-foreground mb-2">
-                            Name
-                        </label>
-                        <input
-                            id="contact-name"
-                            type="text"
-                            value={formData.name}
-                            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                            placeholder="Your name"
-                            required
-                            className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white/80 dark:bg-gray-800/80 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
-                        />
-                    </div>
-
-                    <div>
-                        <label htmlFor="contact-email" className="block text-sm font-medium text-foreground mb-2">
-                            Email
-                        </label>
-                        <input
-                            id="contact-email"
-                            type="email"
-                            value={formData.email}
-                            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                            placeholder="your@email.com"
-                            required
-                            className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white/80 dark:bg-gray-800/80 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
-                        />
-                    </div>
-
-                    <div>
-                        <label htmlFor="contact-message" className="block text-sm font-medium text-foreground mb-2">
-                            Message
-                        </label>
-                        <textarea
-                            id="contact-message"
-                            value={formData.message}
-                            onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                            placeholder="Tell me about your project or opportunity..."
-                            rows={5}
-                            required
-                            className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white/80 dark:bg-gray-800/80 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all resize-none"
-                        />
-                    </div>
-
-                    {status && (
-                        <motion.p
-                            initial={{ opacity: 0, y: -10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            className="text-green-600 dark:text-green-400 font-medium text-center"
-                        >
-                            {status}
-                        </motion.p>
-                    )}
-
-                    <Button icon={Send} className="w-full">
-                        Send Message
-                    </Button>
-                </form>
+                    <p className="text-gray-500 dark:text-gray-500 text-sm italic">
+                        &quot;The best way to predict the future is to create it.&quot;
+                    </p>
+                </motion.div>
             </div>
         </Section>
     );

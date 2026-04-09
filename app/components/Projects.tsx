@@ -18,7 +18,7 @@ const projects: Project[] = [
     {
         title: 'GueBuilder — Microsite Builder',
         description: 'No-code microsite builder platform enabling non-technical teams to create and publish landing pages without engineering dependency. Resulted in significant cost savings and faster time-to-market.',
-        tech: ['Golang', 'Microservices', 'PostgreSQL', 'Redis', 'Docker', 'GCP'],
+        tech: ['Golang', 'NextJS', 'MySQL', 'Rest API', 'Redis', 'Docker', 'GCS'],
         category: 'Internal Platform',
         live: null,
         github: null,
@@ -26,7 +26,7 @@ const projects: Project[] = [
     {
         title: 'GueTalent — Recruitment Gamification',
         description: 'Built from scratch — a gamification-based recruitment platform with scoring systems, leaderboards, challenge flows, and automated candidate evaluation workflows.',
-        tech: ['Golang', 'PostgreSQL', 'Redis', 'Kafka', 'Docker', 'GCP'],
+        tech: ['Golang', 'NextJS', 'MySQL', 'Rest API', 'Redis', 'Docker', 'GCS'],
         category: 'Internal Platform',
         live: null,
         github: null,
@@ -34,7 +34,7 @@ const projects: Project[] = [
     {
         title: 'LMS — Learning Management System',
         description: 'Internal Learning Management System for employee training, onboarding, and knowledge management. Supports course creation, progress tracking, and reporting.',
-        tech: ['Golang', 'PostgreSQL', 'Redis', 'Docker', 'GCP'],
+        tech: ['Golang', 'NextJS', 'MySQL', 'Rest API', 'Redis', 'Docker', 'GCS'],
         category: 'Internal Platform',
         live: null,
         github: null,
@@ -42,7 +42,7 @@ const projects: Project[] = [
     {
         title: 'ChatCommerce — AI WhatsApp Commerce',
         description: 'WhatsApp-based AI commerce system integrating GPT, Pinecone, and Qdrant. Enables automated product recommendations, order queries, and customer support entirely via chat.',
-        tech: ['Golang', 'GPT / OpenAI', 'Pinecone', 'Qdrant', 'WhatsApp API', 'RabbitMQ'],
+        tech: ['Golang', 'Python', 'MySQL', 'Rest API', 'GPT / OpenAI', 'Pinecone', 'WhatsApp API', 'RabbitMQ', 'Third Party Ecommerce', 'Docker'],
         category: 'AI Integration',
         live: null,
         github: null,
@@ -50,7 +50,7 @@ const projects: Project[] = [
     {
         title: 'Automark — AI Auto-Marketing',
         description: 'AI-powered automated marketing system that sends contextual, personalised WhatsApp messages to customers at scale using LLMs and event-driven triggers.',
-        tech: ['Golang', 'GPT / OpenAI', 'RabbitMQ', 'WhatsApp API', 'PostgreSQL'],
+        tech: ['Golang', 'Python', 'NodeJS', 'NextJS', 'MySQL', 'Rest API', 'GPT / OpenAI', 'Qdrant', 'WhatsApp API', 'RabbitMQ', 'Third Party', 'Docker', 'Microservice'],
         category: 'AI Integration',
         live: null,
         github: null,
@@ -59,15 +59,7 @@ const projects: Project[] = [
     {
         title: 'Digital Product Service — Bhinneka',
         description: 'Core microservice handling digital product catalog, inventory, and product data management for Bhinneka.com — one of Indonesia\'s largest e-commerce platforms.',
-        tech: ['Golang', 'PostgreSQL', 'Redis', 'RabbitMQ', 'Docker'],
-        category: 'E-Commerce',
-        live: 'https://www.bhinneka.com',
-        github: null,
-    },
-    {
-        title: 'User & Activity Service — Bhinneka',
-        description: 'User management and activity tracking microservices for Bhinneka.com. Increased unit test coverage from 0% to 67.5% and significantly reduced code smells through systematic refactoring.',
-        tech: ['Golang', 'PHP (Lumen)', 'PostgreSQL', 'Redis', 'Docker'],
+        tech: ['Golang', 'PostgreSQL', 'Redis', 'Kafka', 'Docker', 'Multiple Third Party', 'Microservice'],
         category: 'E-Commerce',
         live: 'https://www.bhinneka.com',
         github: null,
@@ -76,7 +68,7 @@ const projects: Project[] = [
     {
         title: 'Super Pembayaran — Payment Platform',
         description: 'Full-stack payment platform with third-party payment gateway integrations and an Android mobile application. Worked remotely as full-stack developer.',
-        tech: ['PHP', 'Node.js', 'MySQL', 'Android (Java)', 'REST API'],
+        tech: ['Golang', 'MySQL', 'Nativescript (Android)', 'Angular', 'Typescript', 'REST API'],
         category: 'FinTech',
         live: null,
         github: null,
@@ -93,7 +85,7 @@ const projects: Project[] = [
     {
         title: 'BringkadRent — Vehicle Rental Platform',
         description: 'Online vehicle rental platform covering booking flows, fleet availability management, and payment processing built for PT. Rental Spesialis Indonesia.',
-        tech: ['PHP', 'Codeigniter', 'MySQL', 'Bootstrap', 'JavaScript'],
+        tech: ['PHP', 'Codeigniter', 'VueJS', 'MySQL', 'Bootstrap', 'JavaScript'],
         category: 'Business App',
         live: null,
         github: null,
@@ -102,7 +94,7 @@ const projects: Project[] = [
     {
         title: 'Avia Tour — Travel Booking',
         description: 'Tourism and travel booking web application for PT. Go Online Solusi. Implemented responsive UI components and integrated with backend travel APIs.',
-        tech: ['HTML', 'CSS', 'JavaScript', 'Bootstrap', 'PHP'],
+        tech: ['HTML', 'CSS', 'JavaScript', 'Bootstrap', 'PHP', 'Codeigniter', 'MySQL'],
         category: 'Travel & Tourism',
         live: null,
         github: null,
@@ -144,12 +136,12 @@ const projects: Project[] = [
 
 const categoryColors: Record<string, string> = {
     'Internal Platform': 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-400',
-    'AI Integration':    'bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-400',
-    'E-Commerce':        'bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-400',
-    'FinTech':           'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/40 dark:text-yellow-400',
-    'Business App':      'bg-cyan-100 text-cyan-700 dark:bg-cyan-900/40 dark:text-cyan-400',
-    'Travel & Tourism':  'bg-pink-100 text-pink-700 dark:bg-pink-900/40 dark:text-pink-400',
-    'Government':        'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-400',
+    'AI Integration': 'bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-400',
+    'E-Commerce': 'bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-400',
+    'FinTech': 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/40 dark:text-yellow-400',
+    'Business App': 'bg-cyan-100 text-cyan-700 dark:bg-cyan-900/40 dark:text-cyan-400',
+    'Travel & Tourism': 'bg-pink-100 text-pink-700 dark:bg-pink-900/40 dark:text-pink-400',
+    'Government': 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-400',
 };
 
 export default function Projects() {
